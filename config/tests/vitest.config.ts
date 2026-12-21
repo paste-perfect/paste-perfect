@@ -12,5 +12,7 @@ export default defineConfig({
     },
     isolate: true,
     pool: "forks",
+    // Let happy-dom own localStorage instead of Node 26.
+    execArgv: ["--no-experimental-webstorage"],
   },
 });

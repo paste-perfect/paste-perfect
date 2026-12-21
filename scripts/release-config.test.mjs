@@ -45,3 +45,28 @@ test("dependency updates release patches and explicit breaking changes remain ma
     assert.equal(await analyzeCommits(optionsFor("@semantic-release/commit-analyzer"), { ...context, commits: [{ message }] }), expected);
   }
 });
+
+import { getLogger, resolveConfig } from "@semantic-release/core";
+import { execFileSync } from "node:child_process";
+
+test("release configuration resolves only the intended GitHub plugins", async () => {
+  const ctx = { cwd: process.cwd(), env: {}, stdout: process.stdout, stderr: process.stderr };
+  ctx.logger = getLogger(ctx);
+  const { options } = await resolveConfig(ctx, {}, { buildPlugins: true });
+  assert.deepEqual(
+    options.plugins.map(([name]) => name),
+    ["@semantic-release/commit-analyzer", "@semantic-release/release-notes-generator", "@semantic-release/github"]
+  );
+  assert.deepEqual(options.branches, config.branches);
+});
+
+test("release refuses an unverified checkout", () => {
+  assert.throws(
+    () =>
+      execFileSync(process.execPath, ["scripts/release.mjs"], {
+        env: { ...process.env, RELEASE_SHA: "invalid" },
+        stdio: "pipe",
+      }),
+    /Release requires an exact validated branch checkout/
+  );
+});

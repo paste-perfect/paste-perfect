@@ -17,12 +17,12 @@
   "ignoreUnstable": true,
   "rangeStrategy": "bump",
   "automerge": false,
-  "npmrc": "allow-remote=all",
-  "npmrcMerge": true,
-  "postUpdateOptions": ["npmDedupe"],
+  "postUpdateOptions": ["npmInstallTwice"],
   "lockFileMaintenance": {
     "enabled": true,
-    "schedule": ["before 6am on monday"]
+    "schedule": ["before 6am on monday"],
+    "groupName": "weekly dependency updates",
+    "groupSlug": "weekly-dependency-updates"
   },
   "packageRules": [
     {
@@ -59,7 +59,7 @@
     {
       "description": "Node type definitions follow the runtime",
       "matchPackageNames": ["@types/node"],
-      "allowedVersions": "<25"
+      "allowedVersions": "<27"
     },
     {
       "description": "Playwright Docker version derives from the installed test package",
@@ -72,11 +72,24 @@
     },
     {
       "matchUpdateTypes": ["major"],
-      "minimumReleaseAge": "14 days"
+      "minimumReleaseAge": "14 days",
+      "dependencyDashboardApproval": true
     },
     {
       "matchUpdateTypes": ["minor", "patch"],
       "minimumReleaseAge": "3 days"
+    },
+    {
+      "description": "Keep the browser-compatible TOML formatter until the WASM binding bundles in Angular",
+      "matchPackageNames": ["prettier-plugin-toml"],
+      "allowedVersions": "<3"
+    },
+    {
+      "description": "Validate one weekly dependency tree including framework migrations",
+      "matchUpdateTypes": ["minor", "patch", "pin", "pinDigest", "digest"],
+      "groupName": "weekly dependency updates",
+      "groupSlug": "weekly-dependency-updates"
     }
-  ]
+  ],
+  "updateNotScheduled": true
 }
