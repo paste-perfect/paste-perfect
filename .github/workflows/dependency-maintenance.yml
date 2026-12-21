@@ -37,6 +37,13 @@ jobs:
             npm audit fix --ignore-scripts --fund=false || echo "::warning::npm audit fix could not resolve every advisory; validation reports what remains."
           fi
       - run: node scripts/framework-migrations.mjs
+      - name: Repair invalid peer placement and verify the resulting tree
+        run: |
+          if ! npm ls --all > /dev/null; then
+            npm dedupe --ignore-scripts --no-audit --fund=false
+          fi
+          npm install --package-lock-only --ignore-scripts --no-audit --fund=false
+          npm ls --all --package-lock-only > /dev/null
       - id: patch
         run: |
           git add --all

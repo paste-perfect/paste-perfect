@@ -21,8 +21,22 @@ test("maintenance commits are preserved until a rebase is requested", () => {
   assert.equal(renovate.rebaseLabel ?? "rebase", "rebase");
 });
 
-test("Renovate's lock-only npm runs can fetch bundled-dependency tarballs", () => {
-  // npm 12 refuses registry tarballs that it unpacks while computing a lock-only tree; CI keeps npm's default policy.
-  assert.equal(renovate.npmrc, "allow-remote=all");
-  assert.equal(renovate.npmrcMerge, true);
+test("Renovate can resolve the registry lock without remote URL exceptions", () => {
+  assert.equal(renovate.npmrc, undefined);
+  const { packages } = JSON.parse(read("package-lock.json"));
+  for (const [path, entry] of Object.entries(packages)) {
+    assert.ok(!entry.inBundle, path);
+    if (entry.resolved) assert.equal(new URL(entry.resolved).origin, "https://registry.npmjs.org", path);
+  }
+});
+
+test("routine updates share a weekly branch and majors require approval", () => {
+  const weekly = renovate.packageRules.at(-1);
+  assert.deepEqual(renovate.schedule, ["before 6am on monday"]);
+  assert.equal(weekly.groupSlug, renovate.lockFileMaintenance.groupSlug);
+  assert.ok(weekly.matchUpdateTypes.includes("patch"));
+  assert.ok(!weekly.matchUpdateTypes.includes("major"));
+  assert.ok(renovate.packageRules.some((rule) => rule.matchUpdateTypes?.includes("major") && rule.dependencyDashboardApproval));
+  assert.ok(renovate.postUpdateOptions.includes("npmInstallTwice"));
+  assert.match(prepare, /npm ls --all/);
 });

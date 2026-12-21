@@ -74,7 +74,7 @@ jobs:
           gh auth setup-git
           git push --dry-run "https://github.com/$GITHUB_REPOSITORY.git" "HEAD:refs/heads/automation/deployment-check-$GITHUB_RUN_ID"
           export GITHUB_REF="refs/heads/$RELEASE_BRANCH" GITHUB_SHA="$RELEASE_SHA" GITHUB_EVENT_NAME=push
-          npx semantic-release --dry-run --no-ci --branches "$RELEASE_BRANCH"
+          node scripts/release.mjs --dry-run
       - name: Dry-run preview write
         env:
           GH_TOKEN: ${{ github.token }}
