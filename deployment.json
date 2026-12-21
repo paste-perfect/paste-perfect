@@ -1,7 +1,7 @@
 {
   "repository": "paste-perfect/paste-perfect",
-  "sha": "ab683fb16163fae121dcf216e21b58d9cc5cacf4",
+  "sha": "e72edd5c38353d60a64465512165b4808d4d1363",
   "target": "production",
   "base": "/paste-perfect/",
-  "version": "v2.10.12"
+  "version": "v2.10.13"
 }
