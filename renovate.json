@@ -72,7 +72,8 @@
     },
     {
       "matchUpdateTypes": ["major"],
-      "minimumReleaseAge": "14 days"
+      "minimumReleaseAge": "14 days",
+      "dependencyDashboardApproval": true
     },
     {
       "matchUpdateTypes": ["minor", "patch"],
