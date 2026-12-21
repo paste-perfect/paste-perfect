@@ -8,38 +8,26 @@
     "replacements:all",
     "security:minimumReleaseAgeNpm"
   ],
-  "baseBranchPatterns": [
-    "dev"
-  ],
+  "baseBranchPatterns": ["dev"],
   "timezone": "Europe/Berlin",
-  "schedule": [
-    "before 6am on monday"
-  ],
+  "schedule": ["before 6am on monday"],
   "prConcurrentLimit": 5,
   "prHourlyLimit": 5,
   "rebaseWhen": "behind-base-branch",
   "ignoreUnstable": true,
   "rangeStrategy": "bump",
   "automerge": false,
-  "npmrc": "allow-remote=all",
-  "npmrcMerge": true,
-  "postUpdateOptions": [
-    "npmDedupe"
-  ],
+  "postUpdateOptions": ["npmInstallTwice"],
   "lockFileMaintenance": {
     "enabled": true,
-    "schedule": [
-      "before 6am on monday"
-    ],
+    "schedule": ["before 6am on monday"],
     "groupName": "weekly dependency updates",
     "groupSlug": "weekly-dependency-updates"
   },
   "packageRules": [
     {
       "description": "semantic-release's notes generator uses changelog writer 8",
-      "matchPackageNames": [
-        "conventional-changelog-conventionalcommits"
-      ],
+      "matchPackageNames": ["conventional-changelog-conventionalcommits"],
       "allowedVersions": "<10"
     },
     {
@@ -59,69 +47,45 @@
     },
     {
       "description": "Angular 22 supports TypeScript 6.0",
-      "matchPackageNames": [
-        "typescript"
-      ],
+      "matchPackageNames": ["typescript"],
       "allowedVersions": ">=6.0.0 <6.1.0"
     },
     {
       "description": "Angular build currently requires Vitest 4",
       "groupName": "vitest",
-      "matchPackageNames": [
-        "vitest",
-        "@vitest/**"
-      ],
+      "matchPackageNames": ["vitest", "@vitest/**"],
       "allowedVersions": "<5"
     },
     {
       "description": "Node type definitions follow the runtime",
-      "matchPackageNames": [
-        "@types/node"
-      ],
+      "matchPackageNames": ["@types/node"],
       "allowedVersions": "<27"
     },
     {
       "description": "Playwright Docker version derives from the installed test package",
-      "matchPackageNames": [
-        "@playwright/test"
-      ],
+      "matchPackageNames": ["@playwright/test"],
       "rangeStrategy": "pin"
     },
     {
-      "matchManagers": [
-        "github-actions"
-      ],
+      "matchManagers": ["github-actions"],
       "pinDigests": true
     },
     {
-      "matchUpdateTypes": [
-        "major"
-      ],
+      "matchUpdateTypes": ["major"],
       "minimumReleaseAge": "14 days"
     },
     {
-      "matchUpdateTypes": [
-        "minor",
-        "patch"
-      ],
+      "matchUpdateTypes": ["minor", "patch"],
       "minimumReleaseAge": "3 days"
     },
     {
       "description": "Keep the browser-compatible TOML formatter until the WASM binding bundles in Angular",
-      "matchPackageNames": [
-        "prettier-plugin-toml"
-      ],
+      "matchPackageNames": ["prettier-plugin-toml"],
       "allowedVersions": "<3"
     },
     {
       "description": "Validate one weekly dependency tree including framework migrations",
-      "matchUpdateTypes": [
-        "minor",
-        "patch",
-        "pin",
-        "pinDigest",
-        "digest"
-      ],
+      "matchUpdateTypes": ["minor", "patch", "pin", "pinDigest", "digest"],
       "groupName": "weekly dependency updates",
       "groupSlug": "weekly-dependency-updates"
     }
